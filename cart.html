@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart | DK Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <p>Free shipping over $150 • Worldwide delivery</p>
+        <p><span>New Season:</span> Summer Edit 2026</p>
+      </div>
+    </header>
+
+    <nav class="navbar container">
+      <a href="index.html" class="brand-wrap" aria-label="DK home">
+        <div class="brand-mark">DK</div>
+        <div>
+          <span class="brand-name">DK</span>
+          <span class="brand-sub">FASHION TO THE WORLD</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#collections">Collections</a>
+        <a href="product.html">Product</a>
+        <a href="cart.html" class="cart-count">Cart (0)</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#newsletter" class="icon-link">Newsletter</a>
+        <a href="cart.html" class="icon-link cart-count">Cart (0)</a>
+      </div>
+    </nav>
+
+    <main class="container cart-page">
+      <div class="section-heading">
+        <p class="eyebrow">Your bag</p>
+        <h2 class="page-title">Shopping cart</h2>
+      </div>
+
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items"></div>
+
+        <aside class="summary-card">
+          <h3>Order summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="subtotal">$0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <strong id="shipping">$0</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <strong id="total">$0</strong>
+          </div>
+          <button class="btn btn-primary" type="button">Proceed to checkout</button>
+        </aside>
+      </div>
+
+      <div class="empty-state" id="empty-cart">
+        <h3>Your cart is empty</h3>
+        <p>Add a statement piece to continue your shopping experience.</p>
+        <a href="index.html#collections" class="btn btn-primary">Shop collection</a>
+      </div>
+    </main>
+
+    <footer class="footer" id="newsletter">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand-wrap footer-brand">
+            <div class="brand-mark">DK</div>
+            <div>
+              <span class="brand-name">DK</span>
+              <span class="brand-sub">FASHION TO THE WORLD</span>
+            </div>
+          </div>
+          <p>Premium fashion for individuals who want to move with confidence and stand out with intention.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html#collections">New arrivals</a></li>
+            <li><a href="product.html">Featured product</a></li>
+            <li><a href="index.html#about">About us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Customer care</h4>
+          <ul>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://wa.me/0000000000" target="_blank" rel="noreferrer">WhatsApp</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Email</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 DK Fashion To The World</p>
+        <p>Privacy • Terms • Accessibility</p>
+      </div>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/0000000000" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+    <script src="script.js"></script>
+  </body>
+</html>

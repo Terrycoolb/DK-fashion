@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>City Grace | DK Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <p>Free shipping over $150 • Worldwide delivery</p>
+        <p><span>New Season:</span> Summer Edit 2026</p>
+      </div>
+    </header>
+
+    <nav class="navbar container">
+      <a href="index.html" class="brand-wrap" aria-label="DK home">
+        <div class="brand-mark">DK</div>
+        <div>
+          <span class="brand-name">DK</span>
+          <span class="brand-sub">FASHION TO THE WORLD</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#collections">Collections</a>
+        <a href="product.html">Product</a>
+        <a href="cart.html" class="cart-count">Cart (0)</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#newsletter" class="icon-link">Newsletter</a>
+        <a href="cart.html" class="icon-link cart-count">Cart (0)</a>
+      </div>
+    </nav>
+
+    <main class="container product-detail">
+      <div class="section-heading">
+        <p class="eyebrow">Women's collection</p>
+        <h2 class="page-title">City Grace</h2>
+      </div>
+
+      <div class="product-detail-wrap">
+        <div class="product-gallery">
+          <img class="feature" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="City Grace front view" />
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80" alt="City Grace detail" />
+          <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80" alt="City Grace on model" />
+        </div>
+
+        <div class="product-info">
+          <span class="product-badge">Best seller</span>
+          <h2>City Grace</h2>
+          <div class="rating-row">
+            <span>★★★★★</span>
+            <span>4.9 (320 reviews)</span>
+          </div>
+
+          <div class="price-block">
+            <span class="current-price">$120.00</span>
+            <span class="old-price">$165.00</span>
+          </div>
+          <span class="stock-text"></span>
+
+          <p>
+            A tailored statement piece designed with fluid lines, soft structure, and premium textures for effortless elegance from day to night.
+          </p>
+
+          <div class="meta-row">
+            <span class="meta-pill">Premium stretch fabric</span>
+            <span class="meta-pill">Limited drop</span>
+          </div>
+
+          <div>
+            <p><strong>Size</strong></p>
+            <div class="size-picker">
+              <button class="size-option active" type="button">XS</button>
+              <button class="size-option" type="button">S</button>
+              <button class="size-option" type="button">M</button>
+              <button class="size-option" type="button">L</button>
+            </div>
+          </div>
+
+          <div>
+            <p><strong>Colour</strong></p>
+            <div class="color-picker">
+              <button class="color-option active" type="button" data-color="Black" aria-label="Black"></button>
+              <button class="color-option" type="button" data-color="Ivory" aria-label="Ivory"></button>
+              <button class="color-option" type="button" data-color="Tan" aria-label="Tan"></button>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <div class="qty-field">
+              <button type="button" id="qty-minus">−</button>
+              <input id="quantity-input" type="number" min="1" value="1" />
+              <button type="button" id="qty-plus">+</button>
+            </div>
+            <button class="btn btn-primary add-to-cart-btn" data-product-id="city-grace" data-product-name="City Grace" data-price="120" data-image="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80">Add to cart</button>
+          </div>
+
+          <div class="action-feedback" style="display:none; color: var(--success); font-weight: 600;"></div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-panel">
+          <h3>Fabric & fit</h3>
+          <p>Soft-touch satin blend with a precisely tailored silhouette for a clean, elevated finish.</p>
+        </div>
+        <div class="detail-panel">
+          <h3>Care guide</h3>
+          <ul>
+            <li>Cold machine wash</li>
+            <li>Hang to dry</li>
+            <li>Low heat ironing</li>
+          </ul>
+        </div>
+        <div class="detail-panel">
+          <h3>Shipping</h3>
+          <p>Free express shipping on all orders over $150. Delivered in 48 hours across major cities.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer" id="newsletter">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand-wrap footer-brand">
+            <div class="brand-mark">DK</div>
+            <div>
+              <span class="brand-name">DK</span>
+              <span class="brand-sub">FASHION TO THE WORLD</span>
+            </div>
+          </div>
+          <p>Premium fashion for individuals who want to move with confidence and stand out with intention.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html#collections">New arrivals</a></li>
+            <li><a href="index.html#lookbook">Lookbook</a></li>
+            <li><a href="index.html#about">About us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Customer care</h4>
+          <ul>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://wa.me/0000000000" target="_blank" rel="noreferrer">WhatsApp</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Email</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 DK Fashion To The World</p>
+        <p>Privacy • Terms • Accessibility</p>
+      </div>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/0000000000" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+    <script src="script.js"></script>
+  </body>
+</html>

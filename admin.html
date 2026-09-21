@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | DK Fashion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container admin-page">
+      <a href="index.html" class="brand-wrap admin-brand" aria-label="Back to DK Fashion home">
+        <div class="brand-mark">DK</div>
+        <div><span class="brand-name">DK</span><span class="brand-sub">FASHION TO THE WORLD</span></div>
+      </a>
+      <div class="section-heading">
+        <div><p class="eyebrow">Store management</p><h1 class="page-title">Manage products</h1></div>
+        <a href="index.html" class="btn btn-secondary">View storefront</a>
+      </div>
+      <form id="product-form" class="admin-form" enctype="multipart/form-data">
+        <label>Product name<input name="name" required placeholder="Example: Midnight Tailoring" /></label>
+        <label>Category<input name="category" required placeholder="Women, Men, Accessories" /></label>
+        <label>Price (USD)<input name="price" type="number" min="0" step="0.01" required placeholder="120" /></label>
+        <label>Stock available<input name="stock" type="number" min="0" step="1" required placeholder="25" /></label>
+        <label>Product image<input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required /></label>
+        <div class="image-preview-wrap"><img id="image-preview" class="image-preview" alt="Selected product preview" hidden /></div>
+        <label class="full-width">Description<textarea name="description" rows="4" required placeholder="Describe the product."></textarea></label>
+        <fieldset class="full-width"><legend>Available sizes</legend>
+          <div class="size-checks">
+            <label><input type="checkbox" name="sizes" value="XS" /> XS</label>
+            <label><input type="checkbox" name="sizes" value="S" /> S</label>
+            <label><input type="checkbox" name="sizes" value="M" /> M</label>
+            <label><input type="checkbox" name="sizes" value="L" /> L</label>
+            <label><input type="checkbox" name="sizes" value="XL" /> XL</label>
+            <label><input type="checkbox" name="sizes" value="One size" /> One size</label>
+          </div>
+        </fieldset>
+        <button class="btn btn-primary full-width" type="submit">Add product to storefront</button>
+        <p id="form-feedback" class="form-feedback" role="status"></p>
+      </form>
+      <section class="admin-products">
+        <div class="section-heading"><div><p class="eyebrow">Current catalog</p><h2>Products</h2></div></div>
+        <div id="admin-products-list" class="admin-products-list"></div>
+      </section>
+    </main>
+    <script>
+      document.getElementById('product-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const feedback = document.getElementById('form-feedback');
+        const formData = new FormData(form);
+        try {
+          const response = await fetch('/api/products', { method: 'POST', body: formData });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error);
+          form.reset();
+          feedback.textContent = `${result.name} was added to the storefront.`;
+          feedback.className = 'form-feedback success';
+        } catch (error) {
+          feedback.textContent = error.message || 'Unable to add product.';
+          feedback.className = 'form-feedback error';
+        }
+      });
+
+      document.getElementById('image-input').addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        const preview = document.getElementById('image-preview');
+        if (!file) {
+          preview.hidden = true;
+          preview.removeAttribute('src');
+          return;
+        }
+        preview.src = URL.createObjectURL(file);
+        preview.hidden = false;
+      });
+
+      async function loadAdminProducts() {
+        const list = document.getElementById('admin-products-list');
+        const products = await fetch('/api/products').then((response) => response.json());
+        list.innerHTML = products.map((product) => `
+          <article class="admin-product-row">
+            <img src="${product.image}" alt="${product.name}" />
+            <div><strong>${product.name}</strong><span>${product.category} · $${Number(product.price).toFixed(2)}</span></div>
+            <span class="stock-label ${product.stock === 0 ? 'out-of-stock' : ''}">${product.stock} in stock</span>
+            <button class="btn btn-danger small remove-product" type="button" data-id="${product.id}">Remove</button>
+          </article>
+        `).join('');
+        list.querySelectorAll('.remove-product').forEach((button) => {
+          button.addEventListener('click', async () => {
+            if (!window.confirm('Remove this product from the storefront?')) return;
+            const response = await fetch(`/api/products/${encodeURIComponent(button.dataset.id)}`, { method: 'DELETE' });
+            if (response.ok) loadAdminProducts();
+          });
+        });
+      }
+
+      loadAdminProducts();
+    </script>
+  </body>
+</html>
